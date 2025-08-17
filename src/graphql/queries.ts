@@ -1,0 +1,29 @@
+import { gql } from '@apollo/client'
+
+export const GET_CHATS = gql`
+  query GetChats {
+    chats(order_by: { updated_at: desc }) {
+      id
+      title
+      created_at
+      updated_at
+      user_id
+    }
+  }
+`
+
+export const GET_CHAT_MESSAGES = gql`
+  query GetChatMessages($chatId: uuid!) {
+    messages(
+      where: { chat_id: { _eq: $chatId } }
+      order_by: { created_at: asc }
+    ) {
+      id
+      content
+      role
+      created_at
+      user_id
+      chat_id
+    }
+  }
+`
